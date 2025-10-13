@@ -3,7 +3,7 @@ import { LoginPage } from '../pages/login.page'
 import { HomePage } from '@/pages/home.page'
 
 test.describe('Login Functionality', () => {
-  test('should successfully login with valid credentials', async ({ page }) => {
+  test('Should successfully login with valid credentials', async ({ page }) => {
     const loginPage = new LoginPage(page)
 
     // Navigate to login page
@@ -21,7 +21,7 @@ test.describe('Login Functionality', () => {
     await expect(page.getByTestId('dashboard-title')).toContainText('Dashboard')
   })
 
-  test('should show error message with invalid credentials', async ({ page }) => {
+  test('Should show error message with invalid credentials', async ({ page }) => {
     const loginPage = new LoginPage(page)
 
     await loginPage.goto()

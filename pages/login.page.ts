@@ -20,11 +20,13 @@ export class LoginPage {
   }
 
     async goto() {
+    //wait login page to be visible  
     await this.page.goto('http://localhost:3000/login', { waitUntil: 'load' })
     await this.emailInput.waitFor({ state: 'visible', timeout: 5000 })
   }
 
   async login(email: string, password: string) {
+    //login
     await this.emailInput.fill(email)
     await this.passwordInput.fill(password)
     await this.loginButton.click()

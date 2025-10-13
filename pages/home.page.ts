@@ -15,18 +15,19 @@ export class HomePage {
   }
 
   async logout() {
-    // Espera o botão de logout estar visível
+    // Wait logout button to be visivle
     await expect(this.logoutButton).toBeVisible({ timeout: 5000 })
 
-    // Clica no botão de logout
+    // Click logout button
     await this.logoutButton.click()
 
-    // Espera a página de login aparecer
+    // Wait login page to be visible
     await expect(this.page.getByTestId('login-button')).toBeVisible({ timeout: 5000 })
 
   }
 
   async products() {
+    //Click products button
     await expect(this.productsButton).toBeVisible({ timeout: 5000 })
     await this.productsButton.click()
 

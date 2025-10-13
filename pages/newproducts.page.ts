@@ -27,6 +27,7 @@ export class NewProductsPage {
   }
 
   async newProduct(sku: string, name: string, description: string, category: string, price: number, stock: number, lowstock: number) {
+    //Creating new product
     await this.skuField.fill(sku)
     await this.nameField.fill(name)
     await this.descriptionField.fill(description)

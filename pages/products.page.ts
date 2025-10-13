@@ -45,10 +45,12 @@ export class ProductsPage {
   }
 
   async searchProduct(sku: string) {
+    //Searching product
     await this.searchField.fill(sku)
   }
 
   async deleteProduct() {
+    //Deleting product
     await this.deleteProduct2Button.click()
     await this.confirmDeleteProductButton.click()
 

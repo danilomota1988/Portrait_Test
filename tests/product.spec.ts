@@ -3,9 +3,6 @@ import { LoginPage } from '../pages/login.page'
 import { HomePage } from '@/pages/home.page'
 import { ProductsPage } from '../pages/products.page'
 import { NewProductsPage } from '../pages/newproducts.page'
-import { devNull } from 'os'
-import { searchProducts } from '@/app/lib/products'
-
 
 test.describe('Product Functionality', () => {
   test('Creating new product', async ({ page }) => {
@@ -47,7 +44,7 @@ test.describe('Product Functionality', () => {
 
     // Validating new product
     await productsPage.validateNewProduct()
-    //await page.waitForTimeout(5000)
+ 
   })
 
   test('Validate form field requirements', async ({ page }) => {
@@ -97,7 +94,6 @@ test.describe('Product Functionality', () => {
     await newProductsPage.newProduct('HEA-001', 'Headset Bluetooth', 'JBJ Bluetooth headset 155', 'Accessories', -99.99, 10, 5)
     await expect(page.getByText('Price must be greater than 0')).toBeVisible()
 
-    await page.waitForTimeout(10000)
   })
 
    test('Search for product', async ({ page }) => {
@@ -129,10 +125,9 @@ test.describe('Product Functionality', () => {
     await productsPage.searchProduct('LAP-001')
     await expect(productsPage.row1Field).toHaveText(/LAP-001/)
 
-
   })
 
-    test.only('Deleting product', async ({ page }) => {
+  test('Deleting product', async ({ page }) => {
     const loginPage = new LoginPage(page)
     const homePage = new HomePage(page)
     const productsPage = new ProductsPage(page)
@@ -158,12 +153,13 @@ test.describe('Product Functionality', () => {
     await page.waitForURL('http://localhost:3000/products')
     await expect(page.getByTestId('products-title')).toContainText('Products')
 
+    //Searching product
     await productsPage.searchProduct('MOU-002')
     await expect(productsPage.row2Field).toHaveText(/MOU-002/)
 
+    //Deleting product
     await productsPage.deleteProduct()
     await expect(productsPage.noProductsText).toHaveText('No products found')
-    //await page.waitForTimeout(10000)
 
     })
 })
