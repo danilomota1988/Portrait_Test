@@ -7,7 +7,8 @@ export class LoginPage {
   readonly loginButton: Locator
   readonly errorMessage: Locator
   readonly passwordToggle: Locator
-
+  readonly logoutButton: Locator
+  
   constructor(page: Page) {
     this.page = page
     this.emailInput = page.getByTestId('email-input')
@@ -15,16 +16,25 @@ export class LoginPage {
     this.loginButton = page.getByTestId('login-button')
     this.errorMessage = page.getByTestId('error-message')
     this.passwordToggle = page.getByTestId('password-toggle')
+    this.logoutButton = page.getByTestId('logout-button')
   }
 
-  async goto() {
-    await this.page.goto('/login')
+    async goto() {
+    await this.page.goto('http://localhost:3000/login', { waitUntil: 'load' })
+    await this.emailInput.waitFor({ state: 'visible', timeout: 5000 })
   }
 
   async login(email: string, password: string) {
     await this.emailInput.fill(email)
     await this.passwordInput.fill(password)
     await this.loginButton.click()
+  }
+
+  async password(email: string, password: string) {
+    await this.emailInput.fill(email)
+    await this.passwordInput.fill(password)
+    await this.emailInput.click()
+    await this.passwordToggle.click()
   }
 
   // TODO: Candidates should implement these methods
